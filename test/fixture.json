@@ -1,0 +1,54 @@
+{
+  "sampleKind": "none",
+  "sampleFile": "sample.txt",
+  "sampleOptions": {
+    "sido": "서울특별시",
+    "kind": "아파트"
+  },
+  "mock": {
+    "/rest/court_auction_stats": {
+      "summary": {
+        "sample_count": 412
+      },
+      "by_kind": [
+        {
+          "kind": "아파트",
+          "sample_count": 412,
+          "sold_count": 246,
+          "failed_count": 166,
+          "sale_rate_pct": 59.7,
+          "avg_failed_count": 2.1,
+          "bid_ratio": {
+            "median_pct": 73.2
+          }
+        }
+      ],
+      "cost": 50
+    }
+  },
+  "expect": {
+    "종류": "아파트",
+    "매각률": "59.7%",
+    "낙찰가율 중앙": "73.2%"
+  },
+  "expectedRows": [
+    {
+      "종류": "아파트",
+      "표본": 412,
+      "매각": 246,
+      "유찰": 166,
+      "매각률": "59.7%",
+      "평균 유찰": 2.1,
+      "낙찰가율 중앙": "73.2%",
+      "처리상태": "완료"
+    }
+  ],
+  "expectedEndpoints": [
+    "/rest/court_auction_stats"
+  ],
+  "expectedFirstParams": {
+    "sido": "서울특별시",
+    "kind": "아파트",
+    "period": "90"
+  }
+}

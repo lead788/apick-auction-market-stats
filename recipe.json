@@ -1,0 +1,103 @@
+{
+  "id": "apick-auction-market-stats",
+  "bin": "auction-market-stats",
+  "title": "경매 시장 통계 리포트",
+  "description": "지역·기간별 매각률·평균 유찰 횟수·낙찰가율(중앙값)을 물건 종류별로 비교하는 시장 리포트를 만듭니다.",
+  "usage": "",
+  "input": {
+    "type": "none"
+  },
+  "options": [
+    {
+      "name": "sido",
+      "help": "시·도"
+    },
+    {
+      "name": "sigungu",
+      "help": "시·군·구"
+    },
+    {
+      "name": "kind",
+      "help": "물건 종류"
+    },
+    {
+      "name": "period",
+      "help": "기간(일)",
+      "default": "90"
+    }
+  ],
+  "steps": [
+    {
+      "id": "main",
+      "endpoint": "/rest/court_auction_stats",
+      "params": {
+        "sido": "{opt.sido}",
+        "sigungu": "{opt.sigungu}",
+        "kind": "{opt.kind}",
+        "period": "{opt.period}"
+      }
+    }
+  ],
+  "columns": [
+    {
+      "name": "종류",
+      "path": [
+        "kind"
+      ]
+    },
+    {
+      "name": "표본",
+      "path": [
+        "sample_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "매각",
+      "path": [
+        "sold_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "유찰",
+      "path": [
+        "failed_count"
+      ],
+      "fmt": "num"
+    },
+    {
+      "name": "매각률",
+      "path": [
+        "sale_rate_pct"
+      ],
+      "fmt": "pct"
+    },
+    {
+      "name": "평균 유찰",
+      "path": [
+        "avg_failed_count"
+      ]
+    },
+    {
+      "name": "낙찰가율 중앙",
+      "path": [
+        "bid_ratio.median_pct"
+      ],
+      "fmt": "pct"
+    }
+  ],
+  "rows": {
+    "path": [
+      "by_kind"
+    ]
+  },
+  "summary": [
+    {
+      "type": "sum",
+      "col": "표본",
+      "title": "표본 합계"
+    }
+  ],
+  "noInputColumn": true
+}

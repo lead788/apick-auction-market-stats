@@ -1,0 +1,25 @@
+{
+  "name": "apick-auction-market-stats",
+  "version": "1.0.0",
+  "description": "경매 시장 통계 리포트 — 지역·기간별 매각률·평균 유찰 횟수·낙찰가율(중앙값)을 물건 종류별로 비교하는 시장 리포트를 만듭니다.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "auction-market-stats": "bin/auction-market-stats.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node bin/auction-market-stats.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "apick",
+    "korean-api",
+    "auction",
+    "statistics"
+  ],
+  "author": "APICK",
+  "homepage": "https://apick.app"
+}
